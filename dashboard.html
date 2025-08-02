@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم - إدارة الأخبار</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .navbar-brand {
+            font-weight: bold;
+        }
+        .card {
+            border: none;
+            box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+            border-radius: 0.5rem;
+        }
+        .btn-primary {
+            /* رجع الإعدادات الافتراضية للزر */
+        }
+        .btn-primary:hover {
+            /* رجع الإعدادات الافتراضية للزر عند المرور */
+        }
+        .table th {
+            background-color: #f8f9fa;
+            border-top: none;
+        }
+        .news-image {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 0.25rem;
+        }
+        .modal-header {
+        }
+        .form-label {
+            font-weight: bold;
+        }
+        .alert {
+            border-radius: 0.5rem;
+        }
+        .btttn {
+            background-color: #fec107 !important;    
+            color: #000;
+            border-radius: 50rem;
+            padding: 0.5rem 1.5rem;
+        }
+        .bttn{
+             background-color: #fec107 !important;    
+            color: #000;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <img src="imgs/logohatha.webp" alt="هــذا اليوم" style="height: 48px; margin-left: 10px;">
+            </a>
+
+               </a>
+            <div class="navbar-nav ms-auto d-none d-lg-flex">
+                <h5>
+                لوحة التحكم
+                </h5>
+            </div>
+
+            <div class="navbar-nav ms-auto d-none d-lg-flex">
+                <a class="nav-link" href="index.html">
+                    <i class="bi bi-house"></i> الرئيسية
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <!-- Header -->
+        <div class="row mb-4">
+            <div class="col-md-8">
+                <h2 class="mb-0">إدارة الأخبار</h2>
+                <p class="text-muted">إضافة / تعديل / حذف خبر</p>
+            </div>
+            <div class="col-md-4 text-end">
+                <button class="btn btttn" data-bs-toggle="modal" data-bs-target="#addNewsModal">
+                    <i class="bi bi-plus-circle"></i> إضافة خبر جديد
+                </button>
+            </div>
+        </div>
+
+        <!-- Alert Messages -->
+        <div id="alertContainer"></div>
+
+        <!-- News Table -->
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">قائمة الأخبار</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>الصورة/الفيديو</th>
+                                <th>العنوان</th>
+                                <th>المكان</th>
+                                <th>النوع</th>
+                                <th>التاريخ</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="newsTableBody">
+                            <!-- سيتم ملء هذا القسم ديناميكياً -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add News Modal -->
+    <div class="modal fade" id="addNewsModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bttn">
+                    <h5 class="modal-title ">إضافة خبر جديد</h5>
+                    <button type="button" class="btn-close btn-close-dark" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addNewsForm">
+                        <div class="mb-3">
+                            <label for="newsTitle" class="form-label">عنوان الخبر</label>
+                            <input type="text" class="form-control" id="newsTitle">
+                        </div>
+                        <div class="mb-3">
+                            <label for="newsContent" class="form-label">محتوى الخبر </label>
+                            <textarea class="form-control" id="newsContent" rows="6"></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label for="newsPosition" class="form-label">مكان عرض الخبر</label>
+                            <select class="form-control" id="newsPosition" required>
+                                <option value="main">الوسط (الأخبار الرئيسية)</option>
+                                <option value="right">اليمين (متداول الآن)</option>
+                                <option value="left">اليسار (الفيديوهات)</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="newsCategory" class="form-label">نوع المحتوى</label>
+                            <select class="form-control" id="newsCategory" required>
+                                <option value="news">خبر</option>
+                                <option value="video">فيديو</option>
+                                <option value="trending">متداول</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="newsImage" class="form-label">صورة الخبر (اختياري)</label>
+                            <input type="file" class="form-control" id="newsImage" accept="image/*">
+                        </div>
+                        <div class="mb-3">
+                            <label for="newsVideo" class="form-label">فيديو الخبر (اختياري)</label>
+                            <input type="file" class="form-control" id="newsVideo" accept="video/*">
+                        </div>
+                        <div class="text-end">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+                            <button type="submit" class="btn bttn">نشر الخبر</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit News Modal -->
+    <div class="modal fade" id="editNewsModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bttn">
+                    <h5 class="modal-title">تعديل الخبر</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="editNewsForm">
+                        <input type="hidden" id="editNewsId">
+                        <div class="mb-3">
+                            <label for="editNewsTitle" class="form-label">عنوان الخبر </label>
+                            <input type="text" class="form-control" id="editNewsTitle">
+                        </div>
+                        <div class="mb-3">
+                            <label for="editNewsContent" class="form-label">محتوى الخبر </label>
+                            <textarea class="form-control" id="editNewsContent" rows="6"></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label for="editNewsPosition" class="form-label">مكان عرض الخبر</label>
+                            <select class="form-control" id="editNewsPosition" required>
+                                <option value="main">الوسط (الأخبار الرئيسية)</option>
+                                <option value="right">اليمين (متداول الآن)</option>
+                                <option value="left">اليسار (الفيديوهات)</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="editNewsCategory" class="form-label">نوع المحتوى</label>
+                            <select class="form-control" id="editNewsCategory" required>
+                                <option value="news">خبر</option>
+                                <option value="video">فيديو</option>
+                                <option value="trending">متداول</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="editNewsImage" class="form-label">صورة الخبر (اختياري)</label>
+                            <input type="file" class="form-control" id="editNewsImage" accept="image/*">
+                        </div>
+                        <div class="mb-3">
+                            <label for="editNewsVideo" class="form-label">فيديو الخبر (اختياري)</label>
+                            <input type="file" class="form-control" id="editNewsVideo" accept="video/*">
+                        </div>
+                        <div class="text-end">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+                            <button type="submit" class="btn bttn">حفظ التعديلات</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal fade" id="deleteNewsModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">تأكيد الحذف</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>هل أنت متأكد من حذف هذا الخبر؟</p>
+                    <p class="text-muted" id="deleteNewsTitle"></p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+                    <button type="button" class="btn btn-danger" id="confirmDelete">حذف</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>

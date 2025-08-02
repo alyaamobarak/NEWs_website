@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>هــذا اليوم | موسوعة أخبار العراق</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+
+  <style>
+    .breaking-bar { position: relative; }
+    .breaking-label {
+      margin: 0 !important;
+      padding: 0 10px 0 0;
+      display: inline-block;
+      text-align: right;
+      float: right;
+      font-weight: bold;
+      animation: bounce 0.7s infinite alternate;
+    }
+    @keyframes bounce {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-7px); }
+    }
+    .breaking-bar .breaking-news-text {
+      display: inline-block;
+      margin-right: 0;
+    }
+    .news-card {
+      transition: transform 0.2s;
+      cursor: pointer;
+    }
+    .news-card:hover {
+      transform: translateY(-2px);
+    }
+    .news-image {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+    .loading {
+      text-align: center;
+      padding: 2rem;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="navbar-top-border"></div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light p-0" style="background: transparent;">
+    <div class="container position-relative" style="padding: 8px 16px;">
+      <a class="navbar-brand fw-bold d-flex align-items-center" href="#" style="margin-right: 8px; font-size: 2rem; color: #003366; letter-spacing: 1px;">
+        <img src="imgs/logohatha.webp" alt="هــذا اليوم" style="height: 38px; margin-left: 10px;">
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="#">الرئيسية</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">سياسة</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">أمن</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">اقتصاد</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">رياضة</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">مقالات</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">منوعات</a></li>
+        </ul>
+        <div class="navbar-nav">
+          <a class="nav-link" href="dashboard.html" style="color: #003366; font-weight: bold;">
+            <i class="bi bi-gear"></i> لوحة التحكم
+          </a>
+        </div>
+      </div>
+      <div class="navbar-bottom-border"></div>
+    </div>
+  </nav>
+  <!-- شريط عاجل -->
+  <div class="container">
+    <div id="breakingBar" class="breaking-bar" style="margin: 24px 0 24px 0;">
+      <span id="breakingLabel" class="breaking-label">عاجل</span>
+      <span id="breakingNewsText" class="breaking-news-text">خبر عاجل يظهر هنا...</span>
+      <button class="breaking-close" onclick="document.getElementById('breakingBar').style.display='none'">×</button>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="container mt-3">
+    <div class="row">
+      <!-- Right Sidebar -->
+      <div class="col-lg-2 col-md-12 mb-3">
+        <div class="side-title mb-2">متداول الآن <i class="fa fa-fire" aria-hidden="true"></i></div>
+        <ul class="list-unstyled news-list pe-2" id="trendingNews">
+          <!-- سيتم ملء هذا القسم ديناميكياً -->
+        </ul>
+        <div class="mt-3">
+          <img src="imgs/bbcnews.webp" class="img-fluid rounded" alt="BBC News">
+        </div>
+      </div>
+      <!-- Main News Section -->
+      <div class="col-lg-7 col-md-12 mb-3">
+        <div class="section-title mb-2">أخبار العراق الأمنية </div>
+        <div id="mainNewsContainer">
+          <div class="loading">
+            <i class="bi bi-arrow-clockwise spin"></i> جاري تحميل الأخبار...
+          </div>
+        </div>
+        <div class="more-news-bar">
+          <button class="more-news-btn" onclick="loadMoreNews()">المزيد من الأخبار</button>
+          <button class="next-news-btn" onclick="loadNextPage()">التاليه</button>
+        </div>
+      </div>
+      <!-- Left Sidebar (Videos) -->
+      <div class="col-lg-3 col-md-12 mb-3">
+        <div class="side-title mb-2">موسوعة الفيديوهات <i class="fa fa-video-camera" aria-hidden="true"></i></div>
+        <div id="videosContainer">
+          <!-- سيتم ملء هذا القسم ديناميكياً -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- فوتر الموقع -->
+  <footer class="footer">
+    <div class="footer-row">
+      <div class="footer-col">
+        <div class="footer-links-inline">
+          <a href="#">من نحن</a>
+          <a href="#">الخصوصية</a>
+          <a href="#">اتصل بنا</a>
+          <a href="#">دليل الموقع</a>
+        </div>
+      </div>
+      <div class="footer-col center">
+<div style="margin-bottom: 10px;">
+  هذا اليوم.. اكبر موسوعة اخبارية في بلاد النهرين - العراق 2009 - 2025 © جميع الحقوق محفوظة
+</div>
+        <img src="imgs/logohatha.webp" alt="هــذا اليوم" class="footer-logo">
+      </div>
+      <div class="footer-col">
+        <div class="footer-social">
+          <a href="#" title="يوتيوب"><i class="bi bi-youtube"></i></a>
+          <a href="#" title="لينكدإن"><i class="bi bi-linkedin"></i></a>
+          <a href="#" title="تليجرام"><i class="bi bi-telegram"></i></a>
+          <a href="#" title="تويتر"><i class="bi bi-twitter"></i></a>
+          <a href="#" title="فيسبوك"><i class="bi bi-facebook"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="main.js"></script>
+</body>
+</html> 
